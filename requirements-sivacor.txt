@@ -1,0 +1,3 @@
+sivacor @ git+https://github.com/SIVACOR/sivacor-editor-tools.git@24baec67658864f2f7ad5eba7cc6ee20d0822fc6
+# Pinned: tro-utils changes often; verify_sivacor_tro.py needs verify-signature (>= 0.5.4).
+tro-utils==0.5.4
