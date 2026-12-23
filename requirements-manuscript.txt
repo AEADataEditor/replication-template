@@ -1,0 +1,20 @@
+# Converters for automations/31_parse_manuscript.sh (pipeline m-parse-manuscript).
+# The cloud workers have no GPU, so the pipeline takes the CPU build of torch:
+#   pip install -r requirements-manuscript.txt --extra-index-url https://download.pytorch.org/whl/cpu
+#
+# marker 2.x converts a 90-page paper in about 30 s with 2.5 GB, on CPU or GPU
+# alike. marker 1.10.2 takes 15-35 min and 12.5 GB on CPU; it keeps LaTeX
+# equations and a few more figure captions, and splits multi-panel figures into
+# one image per panel. To switch, change the pin below.
+marker-pdf==2.0.0
+markitdown[pdf]
+# torch 2.16.0 removed torch.jit.script, which marker-pdf 2.0.0 needs (through
+# surya-ocr 0.22.1). With it, marker fails and only the text is converted. Test
+# that figures are still extracted before raising these pins.
+torch==2.15.0
+torchvision==0.29.2
+# marker-pdf 2.0.0 imports six (marker/renderers/markdown.py) without declaring
+# it. Without six, marker_single fails on import and manuscript_to_markdown.py
+# silently falls back to markitdown (text only, no figures). The pipeline has
+# only been getting six through osfclient in requirements.txt.
+six
